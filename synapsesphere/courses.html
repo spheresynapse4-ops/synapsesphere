@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>All Courses - SynapseSphere</title>
+    <meta name="description"
+        content="Browse all Python and tech courses at SynapseSphere. From beginner to advanced, find the perfect course to advance your career.">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Fira+Code:wght@400;500;600&display=swap"
+        rel="stylesheet">
+    <style>
+        /* Custom styles for courses page header */
+        .courses-hero {
+            position: relative;
+            padding: 10rem 2rem 6rem;
+            text-align: center;
+            overflow: hidden;
+            background: var(--bg-darker);
+        }
+
+        .courses-hero .hero-background {
+            opacity: 0.8;
+        }
+
+        .courses-hero-content {
+            position: relative;
+            z-index: 1;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .courses-title {
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            font-weight: 800;
+            margin-bottom: 1.5rem;
+            line-height: 1.1;
+        }
+
+        .courses-subtitle {
+            font-size: 1.25rem;
+            color: var(--text-secondary);
+            max-width: 600px;
+            margin: 0 auto 3rem;
+        }
+
+        /* Enhanced Filter Buttons */
+        .course-filters {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-bottom: 4rem;
+            position: relative;
+            z-index: 2;
+        }
+
+        .filter-btn {
+            padding: 0.75rem 2rem;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 50px;
+            color: var(--text-secondary);
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+            font-size: 0.95rem;
+        }
+
+        .filter-btn:hover {
+            background: rgba(255, 255, 255, 0.1);
+            transform: translateY(-2px);
+            color: white;
+        }
+
+        .filter-btn.active {
+            background: var(--primary-gradient);
+            border-color: transparent;
+            color: white;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        /* Coming Soon Badge Styling */
+        .coming-soon-badge {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(4px);
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: #ffd700;
+            border: 1px solid rgba(255, 215, 0, 0.3);
+            z-index: 2;
+        }
+
+        .coming-soon-price {
+            font-size: 0.9rem;
+            letter-spacing: 1px;
+            font-weight: 700;
+            color: var(--text-muted);
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="logo">
+                <span class="logo-icon">⚡</span>
+                <span class="logo-text">SynapseSphere</span>
+            </a>
+            <ul class="nav-menu" id="nav-menu">
+                <li><a href="index.html" class="nav-link">Home</a></li>
+                <li><a href="courses.html" class="nav-link active">Courses</a></li>
+                <li><a href="index.html#about" class="nav-link">About</a></li>
+                <li><a href="index.html#contact" class="nav-link">Contact</a></li>
+            </ul>
+
+            <!-- Auth Buttons (shown when not logged in) -->
+            <div id="auth-buttons" style="display: flex; gap: 1rem; align-items: center;">
+                <a href="signin.html"
+                    style="color: var(--text-secondary); text-decoration: none; font-weight: 500; transition: color 0.3s;">Sign
+                    In</a>
+                <a href="signup.html" class="cta-button" style="text-decoration: none;">Get Started</a>
+            </div>
+
+            <!-- User Profile (shown when logged in) -->
+            <div id="user-profile" style="display: none; align-items: center; gap: 1rem;">
+                <span id="user-name" style="color: var(--text-secondary); font-weight: 500;"></span>
+                <button class="cta-button" id="signout-btn">Sign Out</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Courses Hero Section -->
+    <section class="courses-hero">
+        <div class="hero-background">
+            <div class="gradient-orb orb-1" style="top: -20%; left: -10%;"></div>
+            <div class="gradient-orb orb-2" style="top: 20%; right: -10%;"></div>
+        </div>
+        <div class="courses-hero-content">
+            <div class="hero-badge">
+                <span class="badge-dot"></span>
+                <span>Explore Our Catalog</span>
+            </div>
+            <h1 class="courses-title">
+                Unlock Your <span class="gradient-text">Potential</span>
+            </h1>
+            <p class="courses-subtitle">
+                Discover a wide range of interactive courses designed to take your tech skills to the next level. From
+                Python to AI, we have it all.
+            </p>
+        </div>
+    </section>
+
+    <!-- Courses Grid Section -->
+    <section class="all-courses-section" style="padding: 0 2rem 6rem; max-width: 1400px; margin: 0 auto;">
+        <div class="course-filters">
+            <button class="filter-btn active" data-filter="all">All Courses</button>
+            <button class="filter-btn" data-filter="python">Python</button>
+            <button class="filter-btn" data-filter="web">Web Dev</button>
+            <button class="filter-btn" data-filter="data">Data Science</button>
+            <button class="filter-btn" data-filter="ai">AI/ML</button>
+        </div>
+
+        <div class="courses-grid" id="all-courses-grid">
+            <!-- Course cards will be dynamically inserted here -->
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <div class="logo">
+                    <span class="logo-icon">⚡</span>
+                    <span class="logo-text">SynapseSphere</span>
+                </div>
+                <p class="footer-description">Empowering learners worldwide with cutting-edge tech education.</p>
+            </div>
+            <div class="footer-section">
+                <h4 class="footer-title">Quick Links</h4>
+                <ul class="footer-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="courses.html">Courses</a></li>
+                    <li><a href="index.html#about">About</a></li>
+                    <li><a href="index.html#contact">Contact</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4 class="footer-title">Categories</h4>
+                <ul class="footer-links">
+                    <li><a href="courses.html">Python Programming</a></li>
+                    <li><a href="courses.html">Web Development</a></li>
+                    <li><a href="courses.html">Data Science</a></li>
+                    <li><a href="courses.html">AI & Machine Learning</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4 class="footer-title">Connect</h4>
+                <div class="social-links">
+                    <a href="#" class="social-link">Twitter</a>
+                    <a href="#" class="social-link">LinkedIn</a>
+                    <a href="#" class="social-link">GitHub</a>
+                    <a href="#" class="social-link">Discord</a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 SynapseSphere. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Firebase SDK -->
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
+
+    <!-- Firebase Config -->
+    <script src="firebase-config.js"></script>
+
+    <script src="courses.js"></script>
+
+    <!-- Sign Out Handler and Auth State Listener -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            // Auth State Listener
+            if (typeof auth !== 'undefined') {
+                auth.onAuthStateChanged(async (user) => {
+                    const authButtons = document.getElementById('auth-buttons');
+                    const userProfile = document.getElementById('user-profile');
+                    const userName = document.getElementById('user-name');
+
+                    if (user) {
+                        // User is signed in
+                        if (authButtons) authButtons.style.display = 'none';
+                        if (userProfile) userProfile.style.display = 'flex';
+
+                        // Get user data
+                        const userData = await getUserData(user.uid);
+                        if (userData.success && userName) {
+                            userName.textContent = userData.data.name || user.email.split('@')[0];
+                        } else if (userName) {
+                            userName.textContent = user.email.split('@')[0];
+                        }
+                    } else {
+                        // User is signed out
+                        if (authButtons) authButtons.style.display = 'flex';
+                        if (userProfile) userProfile.style.display = 'none';
+                    }
+                });
+            }
+
+            const signoutBtn = document.getElementById('signout-btn');
+            if (signoutBtn) {
+                signoutBtn.addEventListener('click', async function () {
+                    const result = await signOut();
+                    if (result.success) {
+                        window.location.reload();
+                    }
+                });
+            }
+        });
+    </script>
+</body>
+
+</html>

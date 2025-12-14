@@ -1,0 +1,1246 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Python Compiler - SynapseSphere</title>
+    <meta name="description"
+        content="Write and run Python code directly in your browser with our online Python compiler.">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Fira+Code:wght@400;500;600&display=swap"
+        rel="stylesheet">
+
+    <!-- CodeMirror CSS -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/codemirror.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/theme/dracula.min.css">
+
+    <style>
+        .compiler-container {
+            padding-top: 80px;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .compiler-header {
+            padding: 1rem 2rem;
+            background: var(--bg-darker);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .compiler-title {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .compiler-title h1 {
+            font-size: 1.5rem;
+            margin-bottom: 0.25rem;
+        }
+
+        .compiler-title p {
+            color: var(--text-secondary);
+            font-size: 0.85rem;
+        }
+
+        .project-name-input {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: var(--radius-md);
+            font-family: 'Inter', sans-serif;
+            font-size: 0.9rem;
+            outline: none;
+            transition: border-color 0.2s;
+            width: 200px;
+        }
+
+        .project-name-input:focus {
+            border-color: #43e97b;
+        }
+
+        .compiler-controls {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .btn {
+            border: none;
+            padding: 0.5rem 1.25rem;
+            border-radius: var(--radius-md);
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: all 0.2s;
+            font-size: 0.9rem;
+        }
+
+        .run-btn {
+            background: #43e97b;
+            background: linear-gradient(to right, #43e97b 0%, #38f9d7 100%);
+            color: #1a1a1a;
+        }
+
+        .run-btn:hover {
+            transform: translateY(-2px);
+        }
+
+        .run-btn:disabled {
+            opacity: 0.7;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .secondary-btn {
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .secondary-btn:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        .clear-btn {
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            padding: 0.5rem 1.25rem;
+            border-radius: var(--radius-md);
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .clear-btn:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        .workspace {
+            display: grid;
+            grid-template-columns: 250px 1fr 1fr;
+            flex: 1;
+            height: calc(100vh - 160px);
+        }
+
+        /* File Explorer Styles */
+        .file-explorer {
+            background: #151515;
+            border-right: 1px solid rgba(255, 255, 255, 0.1);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .explorer-header {
+            padding: 0.75rem 1rem;
+            background: #1e1e1e;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            font-family: 'Inter', sans-serif;
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--text-secondary);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .explorer-actions {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .explorer-btn {
+            background: none;
+            border: none;
+            color: var(--text-secondary);
+            cursor: pointer;
+            font-size: 1rem;
+            padding: 0.2rem;
+            transition: color 0.2s;
+        }
+
+        .explorer-btn:hover {
+            color: #fff;
+        }
+
+        .file-list {
+            flex: 1;
+            overflow-y: auto;
+            padding: 0.5rem;
+        }
+
+        .file-item {
+            display: flex;
+            align-items: center;
+            padding: 0.5rem 0.75rem;
+            cursor: pointer;
+            border-radius: 4px;
+            color: var(--text-secondary);
+            font-family: 'Fira Code', monospace;
+            font-size: 0.9rem;
+            transition: background 0.2s;
+            margin-bottom: 0.25rem;
+        }
+
+        .file-item:hover {
+            background: rgba(255, 255, 255, 0.05);
+            color: #fff;
+        }
+
+        .file-item.active {
+            background: rgba(67, 233, 123, 0.1);
+            color: #43e97b;
+            border-left: 2px solid #43e97b;
+        }
+
+        .file-icon {
+            margin-right: 0.5rem;
+        }
+
+        .editor-pane {
+            display: flex;
+            flex-direction: column;
+            border-right: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .output-pane {
+            display: flex;
+            flex-direction: column;
+            background: #1a1a1a;
+        }
+
+        .pane-header {
+            padding: 0.75rem 1rem;
+            background: #1e1e1e;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            font-family: 'Fira Code', monospace;
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .pane-tabs {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .tab-btn {
+            background: none;
+            border: none;
+            color: var(--text-secondary);
+            cursor: pointer;
+            font-family: inherit;
+            font-size: 0.9rem;
+            padding: 0.25rem 0;
+            border-bottom: 2px solid transparent;
+            transition: all 0.2s;
+        }
+
+        .tab-btn:hover {
+            color: #fff;
+        }
+
+        .tab-btn.active {
+            color: white;
+            border-bottom-color: #43e97b;
+        }
+
+        .CodeMirror {
+            flex: 1;
+            height: 100%;
+            font-family: 'Fira Code', monospace;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .output-container {
+            flex: 1;
+            background: #1a1a1a;
+            padding: 1rem;
+            overflow-y: auto;
+            font-family: 'Fira Code', monospace;
+            font-size: 14px;
+            color: #e0e0e0;
+            white-space: pre-wrap;
+        }
+
+        .terminal-container {
+            flex: 1;
+            background: #1a1a1a;
+            padding: 1rem;
+            overflow-y: auto;
+            font-family: 'Fira Code', monospace;
+            font-size: 14px;
+            color: #e0e0e0;
+            display: flex;
+            flex-direction: column;
+        }
+
+        #terminal-output {
+            flex: 1;
+            overflow-y: auto;
+            white-space: pre-wrap;
+        }
+
+        .terminal-input-line {
+            display: flex;
+            align-items: center;
+            margin-top: 0.5rem;
+        }
+
+        .prompt {
+            color: #43e97b;
+            margin-right: 0.5rem;
+            font-weight: bold;
+        }
+
+        #terminal-input {
+            flex: 1;
+            background: transparent;
+            border: none;
+            color: white;
+            font-family: inherit;
+            font-size: inherit;
+            outline: none;
+        }
+
+        .output-line {
+            margin-bottom: 0.25rem;
+        }
+
+        .output-error {
+            color: #ff6b81;
+        }
+
+        .output-success {
+            color: #43e97b;
+        }
+
+        /* Modal Styles */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            backdrop-filter: blur(5px);
+        }
+
+        .modal {
+            background: #1e1e1e;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: var(--radius-lg);
+            width: 90%;
+            max-width: 500px;
+            max-height: 80vh;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+        }
+
+        .modal-header {
+            padding: 1.5rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .modal-header h2 {
+            font-size: 1.25rem;
+            margin: 0;
+            color: #fff;
+        }
+
+        .close-modal {
+            background: none;
+            border: none;
+            color: var(--text-secondary);
+            cursor: pointer;
+            font-size: 1.5rem;
+        }
+
+        .modal-body {
+            padding: 1.5rem;
+            overflow-y: auto;
+        }
+
+        .project-list {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .project-item {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 1rem;
+            border-radius: var(--radius-md);
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: background 0.2s;
+        }
+
+        .project-item:hover {
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .project-info h3 {
+            margin: 0 0 0.25rem 0;
+            font-size: 1rem;
+            color: #fff;
+        }
+
+        .project-info p {
+            margin: 0;
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+        }
+
+        @media (max-width: 1024px) {
+            .workspace {
+                grid-template-columns: 200px 1fr;
+                grid-template-rows: 1fr 1fr;
+            }
+
+            .editor-pane {
+                grid-column: 2;
+                grid-row: 1;
+            }
+
+            .output-pane {
+                grid-column: 2;
+                grid-row: 2;
+                border-top: 1px solid rgba(255, 255, 255, 0.1);
+            }
+
+            .file-explorer {
+                grid-column: 1;
+                grid-row: 1 / span 2;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .compiler-header {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .compiler-controls {
+                justify-content: space-between;
+            }
+
+            .workspace {
+                display: flex;
+                flex-direction: column;
+                height: auto;
+                min-height: calc(100vh - 160px);
+            }
+
+            .file-explorer {
+                height: 200px;
+                border-right: none;
+                border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            }
+
+            .editor-pane {
+                height: 400px;
+                border-right: none;
+                border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            }
+
+            .output-pane {
+                height: 300px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Navigation -->
+    <nav class="navbar scrolled" id="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="logo">
+                <span class="logo-icon">⚡</span>
+                <span class="logo-text">SynapseSphere</span>
+            </a>
+            <ul class="nav-menu" id="nav-menu">
+                <li><a href="index.html" class="nav-link">Home</a></li>
+                <li><a href="courses.html" class="nav-link">Courses</a></li>
+            </ul>
+
+            <!-- Auth Buttons (shown when not logged in) -->
+            <div id="auth-buttons" style="display: flex; gap: 1rem; align-items: center;">
+                <a href="signin.html"
+                    style="color: var(--text-secondary); text-decoration: none; font-weight: 500; transition: color 0.3s;">Sign
+                    In</a>
+                <a href="signup.html" class="cta-button" style="text-decoration: none;">Get Started</a>
+            </div>
+
+            <!-- User Profile (shown when logged in) -->
+            <div id="user-profile" style="display: none; align-items: center; gap: 1rem;">
+                <span id="user-name" style="color: var(--text-secondary); font-weight: 500;"></span>
+                <button class="cta-button" id="signout-btn">Sign Out</button>
+            </div>
+        </div>
+    </nav>
+
+    <div class="compiler-container">
+        <div class="compiler-header">
+            <div class="compiler-title">
+                <input type="text" id="project-name" class="project-name-input" value="Untitled Project"
+                    placeholder="Project Name">
+            </div>
+            <div class="compiler-controls">
+                <button class="btn secondary-btn" onclick="openProjectsModal()">📂 My Projects</button>
+                <button class="btn secondary-btn" onclick="saveProject()">💾 Save</button>
+                <button class="btn clear-btn" onclick="clearActiveTab()">Clear</button>
+                <button class="btn run-btn" id="run-btn" onclick="runCode()" disabled>
+                    <span>⏳</span> Loading Python...
+                </button>
+            </div>
+        </div>
+
+        <div class="workspace">
+            <!-- File Explorer -->
+            <div class="file-explorer">
+                <div class="explorer-header">
+                    <span>Files</span>
+                    <div class="explorer-actions">
+                        <button class="explorer-btn" onclick="createNewFile()" title="New File">+</button>
+                    </div>
+                </div>
+                <div class="file-list" id="file-list">
+                    <!-- File items will be injected here -->
+                </div>
+            </div>
+
+            <!-- Editor -->
+            <div class="editor-pane">
+                <div class="pane-header">
+                    <span id="current-file-name">main.py</span>
+                    <span>Python 3.11</span>
+                </div>
+                <textarea id="code-editor"></textarea>
+            </div>
+
+            <!-- Output/Terminal -->
+            <div class="output-pane">
+                <div class="pane-header">
+                    <div class="pane-tabs">
+                        <button class="tab-btn active" onclick="switchTab('output')">Output</button>
+                        <button class="tab-btn" onclick="switchTab('terminal')">Terminal</button>
+                    </div>
+                    <span id="status-indicator" style="color: #ffd700;">● Initializing...</span>
+                </div>
+                <div id="output" class="output-container"></div>
+                <div id="terminal" class="terminal-container" style="display: none;">
+                    <div id="terminal-output">
+                        <div class="output-line" style="color: #888;">SynapseSphere Terminal v1.0</div>
+                        <div class="output-line" style="color: #888;">Type 'help' for available commands.</div>
+                    </div>
+                    <div class="terminal-input-line">
+                        <span class="prompt">$</span>
+                        <input type="text" id="terminal-input" autocomplete="off" spellcheck="false">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Projects Modal -->
+    <div id="projects-modal" class="modal-overlay">
+        <div class="modal">
+            <div class="modal-header">
+                <h2>My Projects</h2>
+                <button class="close-modal" onclick="closeProjectsModal()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div id="projects-list" class="project-list">
+                    <!-- Projects will be loaded here -->
+                    <div style="text-align: center; color: var(--text-secondary);">Loading projects...</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Firebase SDK -->
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
+    <script src="firebase-config.js"></script>
+
+    <!-- CodeMirror JS -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/codemirror.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/mode/python/python.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/addon/edit/closebrackets.min.js"></script>
+
+    <!-- Pyodide -->
+    <script src="https://cdn.jsdelivr.net/pyodide/v0.23.4/full/pyodide.js"></script>
+
+    <script>
+        let pyodide = null;
+        let micropip = null;
+        let editor = null;
+        let activeTab = 'output';
+
+        // File System State
+        let files = {
+            'main.py': `# Welcome to SynapseSphere Python Compiler!
+# You can create multiple files and import them.
+# Try creating a 'utils.py' and importing it here!
+
+name = input("What is your name? ")
+print(f"Hello, {name}! Welcome to Python.")
+
+numbers = [1, 2, 3, 4, 5]
+squared = [x**2 for x in numbers]
+print(f"Squared numbers: {squared}")
+`
+        };
+        let activeFile = 'main.py';
+        let currentProjectId = null;
+
+        const outputElement = document.getElementById('output');
+        const terminalElement = document.getElementById('terminal');
+        const terminalOutput = document.getElementById('terminal-output');
+        const terminalInput = document.getElementById('terminal-input');
+        const runBtn = document.getElementById('run-btn');
+        const statusIndicator = document.getElementById('status-indicator');
+        const fileListElement = document.getElementById('file-list');
+        const currentFileNameElement = document.getElementById('current-file-name');
+        const projectNameInput = document.getElementById('project-name');
+
+        // Initialize CodeMirror
+        document.addEventListener('DOMContentLoaded', () => {
+            editor = CodeMirror.fromTextArea(document.getElementById('code-editor'), {
+                mode: 'python',
+                theme: 'dracula',
+                lineNumbers: true,
+                autoCloseBrackets: true,
+                indentUnit: 4,
+                tabSize: 4,
+                lineWrapping: true,
+                extraKeys: {
+                    "Tab": function (cm) {
+                        if (cm.somethingSelected()) {
+                            cm.indentSelection("add");
+                        } else {
+                            cm.replaceSelection("    ", "end");
+                        }
+                    }
+                }
+            });
+
+            // Set initial content
+            editor.setValue(files[activeFile]);
+
+            // Save content on change
+            editor.on('change', () => {
+                files[activeFile] = editor.getValue();
+            });
+
+            renderFileList();
+
+            // Initialize Pyodide
+            initPyodide();
+
+            // Terminal Input Handler
+            terminalInput.addEventListener('keydown', async (e) => {
+                if (e.key === 'Enter') {
+                    const command = terminalInput.value.trim();
+                    terminalInput.value = '';
+                    if (command) {
+                        addToTerminal(`$ ${command}`);
+                        await processCommand(command);
+                    }
+                }
+            });
+
+            // Auth State Listener
+            if (typeof auth !== 'undefined') {
+                auth.onAuthStateChanged(async (user) => {
+                    const authButtons = document.getElementById('auth-buttons');
+                    const userProfile = document.getElementById('user-profile');
+                    const userName = document.getElementById('user-name');
+
+                    if (user) {
+                        if (authButtons) authButtons.style.display = 'none';
+                        if (userProfile) userProfile.style.display = 'flex';
+
+                        const userData = await getUserData(user.uid);
+                        if (userData.success && userName) {
+                            userName.textContent = userData.data.name || user.email.split('@')[0];
+                        } else if (userName) {
+                            userName.textContent = user.email.split('@')[0];
+                        }
+                    } else {
+                        if (authButtons) authButtons.style.display = 'flex';
+                        if (userProfile) userProfile.style.display = 'none';
+                        // Clear project state if logged out
+                        currentProjectId = null;
+                        projectNameInput.value = "Untitled Project";
+                    }
+                });
+            }
+
+            // Sign Out Handler
+            const signoutBtn = document.getElementById('signout-btn');
+            if (signoutBtn) {
+                signoutBtn.addEventListener('click', async function () {
+                    const result = await signOut();
+                    if (result.success) {
+                        window.location.reload();
+                    }
+                });
+            }
+        });
+
+        // --- Project Management Functions ---
+
+        async function saveProject() {
+            const user = auth.currentUser;
+            if (!user) {
+                alert("Please sign in to save your project.");
+                return;
+            }
+
+            const projectName = projectNameInput.value.trim();
+            if (!projectName) {
+                alert("Please enter a project name.");
+                return;
+            }
+
+            // Ensure current file is saved
+            files[activeFile] = editor.getValue();
+
+            const projectData = {
+                name: projectName,
+                files: files,
+                userId: user.uid,
+                updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+            };
+
+            try {
+                if (currentProjectId) {
+                    // Update existing project
+                    await db.collection('projects').doc(currentProjectId).update(projectData);
+                    alert("Project updated successfully!");
+                } else {
+                    // Create new project
+                    projectData.createdAt = firebase.firestore.FieldValue.serverTimestamp();
+                    const docRef = await db.collection('projects').add(projectData);
+                    currentProjectId = docRef.id;
+                    alert("Project saved successfully!");
+                }
+            } catch (error) {
+                console.error("Error saving project:", error);
+                alert("Failed to save project: " + error.message);
+            }
+        }
+
+        function openProjectsModal() {
+            const user = auth.currentUser;
+            if (!user) {
+                alert("Please sign in to view your projects.");
+                return;
+            }
+
+            document.getElementById('projects-modal').style.display = 'flex';
+            loadProjects();
+        }
+
+        function closeProjectsModal() {
+            document.getElementById('projects-modal').style.display = 'none';
+        }
+
+        async function loadProjects() {
+            const user = auth.currentUser;
+            const listContainer = document.getElementById('projects-list');
+            listContainer.innerHTML = '<div style="text-align: center; color: var(--text-secondary);">Loading...</div>';
+
+            try {
+                const snapshot = await db.collection('projects')
+                    .where('userId', '==', user.uid)
+                    .orderBy('updatedAt', 'desc')
+                    .get();
+
+                listContainer.innerHTML = '';
+
+                if (snapshot.empty) {
+                    listContainer.innerHTML = '<div style="text-align: center; color: var(--text-secondary);">No projects found.</div>';
+                    return;
+                }
+
+                snapshot.forEach(doc => {
+                    const project = doc.data();
+                    const date = project.updatedAt ? project.updatedAt.toDate().toLocaleDateString() : 'Unknown';
+
+                    const item = document.createElement('div');
+                    item.className = 'project-item';
+                    item.innerHTML = `
+                        <div class="project-info">
+                            <h3>${project.name}</h3>
+                            <p>Last updated: ${date}</p>
+                        </div>
+                        <div style="display: flex; gap: 0.5rem;">
+                            <button class="btn secondary-btn" style="padding: 0.25rem 0.75rem; font-size: 0.8rem;">Open</button>
+                            <button class="btn secondary-btn" style="padding: 0.25rem 0.75rem; font-size: 0.8rem; background: rgba(255, 107, 129, 0.2); color: #ff6b81; border-color: rgba(255, 107, 129, 0.3);" onclick="deleteProject('${doc.id}', event)">🗑️</button>
+                        </div>
+                    `;
+                    item.onclick = (e) => {
+                        if (!e.target.closest('button')) {
+                            openProject(doc.id, project);
+                        }
+                    };
+                    listContainer.appendChild(item);
+                });
+
+            } catch (error) {
+                console.error("Error loading projects:", error);
+
+                // Check for missing index error
+                if (error.message && error.message.includes("requires an index")) {
+                    const urlMatch = error.message.match(/https:\/\/console\.firebase\.google\.com[^\s]*/);
+                    if (urlMatch) {
+                        listContainer.innerHTML = `
+                            <div style="text-align: center; color: #ff6b81; padding: 1rem;">
+                                <p style="margin-bottom: 0.5rem;"><strong>First-time setup required!</strong></p>
+                                <p style="font-size: 0.9rem; margin-bottom: 1rem;">To sort projects by date, Firebase needs a specific index.</p>
+                                <a href="${urlMatch[0]}" target="_blank" style="color: #43e97b; text-decoration: underline; font-weight: bold; display: block; margin-bottom: 1rem;">
+                                    Click here to create the index &rarr;
+                                </a>
+                                <p style="font-size: 0.8rem; color: var(--text-secondary);">
+                                    This will open the Firebase Console. Click "Create Index" there.<br>
+                                    It may take a few minutes to build.
+                                </p>
+                            </div>`;
+                        return;
+                    }
+                }
+
+                listContainer.innerHTML = `<div style="text-align: center; color: #ff6b81;">Error loading projects: ${error.message}</div>`;
+            }
+        }
+
+        async function deleteProject(projectId, event) {
+            event.stopPropagation();
+            if (confirm("Are you sure you want to delete this project? This cannot be undone.")) {
+                try {
+                    await db.collection('projects').doc(projectId).delete();
+                    loadProjects();
+                } catch (error) {
+                    console.error("Error deleting project:", error);
+                    alert("Failed to delete project: " + error.message);
+                }
+            }
+        }
+
+        function openProject(projectId, projectData) {
+            if (confirm("Opening a project will replace your current workspace. Unsaved changes will be lost. Continue?")) {
+                currentProjectId = projectId;
+                projectNameInput.value = projectData.name;
+                files = projectData.files;
+
+                // Reset to main.py or first available file
+                const fileNames = Object.keys(files);
+                if (fileNames.includes('main.py')) {
+                    activeFile = 'main.py';
+                } else if (fileNames.length > 0) {
+                    activeFile = fileNames[0];
+                } else {
+                    // Fallback if no files
+                    files = { 'main.py': '' };
+                    activeFile = 'main.py';
+                }
+
+                editor.setValue(files[activeFile]);
+                currentFileNameElement.textContent = activeFile;
+                renderFileList();
+                closeProjectsModal();
+            }
+        }
+
+        // --- File System Functions ---
+
+        function renderFileList() {
+            fileListElement.innerHTML = '';
+            Object.keys(files).forEach(filename => {
+                const item = document.createElement('div');
+                item.className = `file-item ${filename === activeFile ? 'active' : ''}`;
+
+                let icon = '📄';
+                if (filename.endsWith('.py')) icon = '🐍';
+                if (filename.endsWith('.txt')) icon = '📝';
+
+                item.innerHTML = `
+                    <span class="file-icon">${icon}</span>
+                    <span style="flex: 1">${filename}</span>
+                    ${filename !== 'main.py' ? `<span onclick="deleteFile('${filename}', event)" style="opacity: 0.5; font-size: 0.8rem;">🗑️</span>` : ''}
+                `;
+                item.onclick = (e) => {
+                    if (!e.target.textContent.includes('🗑️')) {
+                        switchFile(filename);
+                    }
+                };
+                fileListElement.appendChild(item);
+            });
+        }
+
+        function switchFile(filename) {
+            if (filename === activeFile) return;
+
+            // Save current file content just in case (though change listener handles it)
+            files[activeFile] = editor.getValue();
+
+            // Switch
+            activeFile = filename;
+            editor.setValue(files[activeFile]);
+            currentFileNameElement.textContent = filename;
+
+            renderFileList();
+        }
+
+        function createNewFile() {
+            const filename = prompt("Enter file name (e.g., utils.py or data.txt):");
+            if (filename) {
+                if (files[filename]) {
+                    alert("File already exists!");
+                    return;
+                }
+                if (!filename.endsWith('.py') && !filename.endsWith('.txt')) {
+                    alert("File must end with .py or .txt");
+                    return;
+                }
+                files[filename] = filename.endsWith('.py') ? "# New python file\n" : "New text file";
+                switchFile(filename);
+            }
+        }
+
+        function deleteFile(filename, event) {
+            event.stopPropagation();
+            if (confirm(`Are you sure you want to delete ${filename}?`)) {
+                delete files[filename];
+                if (activeFile === filename) {
+                    switchFile('main.py');
+                } else {
+                    renderFileList();
+                }
+            }
+        }
+
+        function syncFilesToPyodide() {
+            if (!pyodide) return;
+            Object.keys(files).forEach(filename => {
+                pyodide.FS.writeFile(filename, files[filename]);
+            });
+        }
+
+        async function initPyodide() {
+            try {
+                pyodide = await loadPyodide({
+                    stdout: (text) => appendOutput(text),
+                    stderr: (text) => appendOutput(text, true)
+                });
+
+                // Load micropip
+                await pyodide.loadPackage("micropip");
+                micropip = pyodide.pyimport("micropip");
+
+                // Define the AST transformer in Python
+                await pyodide.runPythonAsync(`
+import ast
+import builtins
+
+class AsyncInputTransformer(ast.NodeTransformer):
+    def visit_Call(self, node):
+        # Check if it's a call to input()
+        if isinstance(node.func, ast.Name) and node.func.id == 'input':
+            # Transform to await _async_input(...)
+            new_node = ast.Await(
+                value=ast.Call(
+                    func=ast.Name(id='_async_input', ctx=ast.Load()),
+                    args=node.args,
+                    keywords=node.keywords
+                )
+            )
+            return new_node
+        return self.generic_visit(node)
+
+    def visit_FunctionDef(self, node):
+        # We do NOT transform inside functions to avoid complexity with async/await propagation.
+        # Inside functions, input() will fallback to the synchronous builtins.input (which uses prompt)
+        return node
+
+def transform_code(source):
+    try:
+        tree = ast.parse(source)
+        transformer = AsyncInputTransformer()
+        new_tree = transformer.visit(tree)
+        ast.fix_missing_locations(new_tree)
+        return ast.unparse(new_tree)
+    except Exception as e:
+        return None
+                `);
+
+                // Expose the JS async input function to Python
+                window.jsAsyncInput = async (prompt) => {
+                    return await handleInput(prompt);
+                };
+
+                // Register _async_input in Python to call our JS function
+                await pyodide.runPythonAsync(`
+import js
+import builtins
+
+async def _async_input(prompt=""):
+    return await js.jsAsyncInput(prompt)
+
+# Fallback for synchronous input (inside functions)
+def sync_input(prompt=""):
+    return js.prompt(prompt)
+
+builtins.input = sync_input
+                `);
+
+                // Initialization Complete
+                runBtn.disabled = false;
+                runBtn.innerHTML = '<span>▶</span> Run Code';
+                statusIndicator.textContent = '● Ready';
+                statusIndicator.style.color = '#43e97b';
+
+            } catch (err) {
+                console.error("Failed to load Pyodide:", err);
+                statusIndicator.textContent = '● Failed to Load';
+                statusIndicator.style.color = '#ff6b81';
+                runBtn.innerHTML = '<span>⚠</span> Error';
+            }
+        }
+
+        function switchTab(tab) {
+            activeTab = tab;
+            document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+
+            if (tab === 'output') {
+                outputElement.style.display = 'block';
+                terminalElement.style.display = 'none';
+            } else {
+                outputElement.style.display = 'none';
+                terminalElement.style.display = 'flex';
+                terminalInput.focus();
+            }
+        }
+
+        function appendOutput(text, isError = false) {
+            // Don't print empty lines that are just artifacts
+            if (text === undefined || text === null) return;
+
+            const line = document.createElement('div');
+            line.className = isError ? 'output-line output-error' : 'output-line';
+            line.textContent = text;
+            outputElement.appendChild(line);
+            outputElement.scrollTop = outputElement.scrollHeight;
+        }
+
+        function addToTerminal(text, isError = false) {
+            const line = document.createElement('div');
+            line.className = isError ? 'output-line output-error' : 'output-line';
+            line.textContent = text;
+            terminalOutput.appendChild(line);
+            terminalOutput.scrollTop = terminalOutput.scrollHeight;
+        }
+
+        function clearActiveTab() {
+            if (activeTab === 'output') {
+                outputElement.innerHTML = '';
+            } else {
+                terminalOutput.innerHTML = '';
+            }
+        }
+
+        async function processCommand(cmd) {
+            const parts = cmd.split(' ');
+            const mainCmd = parts[0];
+
+            if (mainCmd === 'pip' && parts[1] === 'install') {
+                const pkg = parts[2];
+                if (!pkg) {
+                    addToTerminal('Usage: pip install <package>', true);
+                    return;
+                }
+                addToTerminal(`Installing ${pkg}...`);
+                try {
+                    await micropip.install(pkg);
+                    addToTerminal(`Successfully installed ${pkg}`, false);
+                    appendOutput(`[System] Installed package: ${pkg}`);
+                } catch (err) {
+                    console.error(err);
+                    let errorMsg = `Error installing ${pkg}:\n${err.message || err}`;
+                    errorMsg += "\n\nNote: In this browser environment, you can only install packages that are:\n1. Pure Python (no C extensions)\n2. Specifically compiled for Pyodide (like numpy, pandas, scipy, matplotlib)\n\nPackages like 'ursina', 'pygame', or 'tensorflow' will NOT work.";
+                    addToTerminal(errorMsg, true);
+                }
+            } else if (mainCmd === 'python') {
+                const filename = parts[1];
+                if (!filename) {
+                    addToTerminal('Usage: python <filename>', true);
+                    return;
+                }
+                if (!files[filename]) {
+                    addToTerminal(`Error: File '${filename}' not found.`, true);
+                    return;
+                }
+
+                // Sync all files to Pyodide FS before running
+                syncFilesToPyodide();
+
+                addToTerminal(`Running ${filename}...`);
+
+                // Switch to output tab to show execution results
+                switchTab('output');
+                document.querySelectorAll('.tab-btn').forEach(btn => {
+                    if (btn.textContent === 'Output') btn.classList.add('active');
+                    else btn.classList.remove('active');
+                });
+
+                // Run the specific file
+                await runPythonCode(files[filename]);
+
+            } else if (mainCmd === 'ls') {
+                const fileList = Object.keys(files).join('  ');
+                addToTerminal(fileList);
+            } else if (mainCmd === 'cat') {
+                const filename = parts[1];
+                if (!files[filename]) {
+                    addToTerminal(`Error: File '${filename}' not found.`, true);
+                } else {
+                    addToTerminal(files[filename]);
+                }
+            } else if (mainCmd === 'clear') {
+                terminalOutput.innerHTML = '';
+            } else if (mainCmd === 'help') {
+                addToTerminal('Available commands:\n  python <file> - Run a Python file\n  pip install <pkg> - Install packages\n  ls - List files\n  cat <file> - View file content\n  clear - Clear terminal\n  help - Show this help message');
+            } else {
+                addToTerminal(`Command not found: ${mainCmd}`, true);
+            }
+        }
+
+        // Handle interactive input in the output window
+        function handleInput(promptText) {
+            // Ensure we are on the output tab
+            if (activeTab !== 'output') {
+                switchTab('output');
+                document.querySelectorAll('.tab-btn').forEach(btn => {
+                    if (btn.textContent === 'Output') btn.classList.add('active');
+                    else btn.classList.remove('active');
+                });
+            }
+
+            return new Promise((resolve) => {
+                // Create input container
+                const inputContainer = document.createElement('div');
+                inputContainer.className = 'output-line';
+                inputContainer.style.display = 'flex';
+                inputContainer.style.alignItems = 'center';
+
+                // Prompt span
+                if (promptText) {
+                    const promptSpan = document.createElement('span');
+                    promptSpan.textContent = promptText;
+                    promptSpan.style.marginRight = '0.5rem';
+                    inputContainer.appendChild(promptSpan);
+                }
+
+                // Input field
+                const inputField = document.createElement('input');
+                inputField.type = 'text';
+                inputField.style.flex = '1';
+                inputField.style.background = 'transparent';
+                inputField.style.border = 'none';
+                inputField.style.color = '#fff';
+                inputField.style.fontFamily = 'inherit';
+                inputField.style.fontSize = 'inherit';
+                inputField.style.outline = 'none';
+                inputField.autocomplete = 'off';
+
+                inputContainer.appendChild(inputField);
+                outputElement.appendChild(inputContainer);
+                outputElement.scrollTop = outputElement.scrollHeight;
+
+                // Focus input
+                inputField.focus();
+
+                // Handle Enter key
+                inputField.addEventListener('keydown', (e) => {
+                    if (e.key === 'Enter') {
+                        e.preventDefault();
+                        const value = inputField.value;
+
+                        // Replace input field with static text to look like history
+                        const valueSpan = document.createElement('span');
+                        valueSpan.textContent = value;
+                        valueSpan.style.color = '#43e97b'; // Highlight user input
+                        inputContainer.replaceChild(valueSpan, inputField);
+
+                        resolve(value);
+                    }
+                });
+            });
+        }
+
+        async function runCode() {
+            // Sync all files before running the active one
+            syncFilesToPyodide();
+            await runPythonCode(editor.getValue());
+        }
+
+        async function runPythonCode(code) {
+            if (!pyodide) return;
+
+            runBtn.disabled = true;
+            runBtn.innerHTML = '<span>⏳</span> Running...';
+            statusIndicator.textContent = '● Running';
+            statusIndicator.style.color = '#ffd700';
+
+            try {
+                // 1. Transform the code to use await _async_input() for top-level inputs
+                const transformedCode = pyodide.runPython(`transform_code(${JSON.stringify(code)})`);
+
+                // 2. Run the transformed code (or original if transformation failed)
+                const codeToRun = transformedCode || code;
+
+                await pyodide.runPythonAsync(codeToRun);
+
+            } catch (err) {
+                appendOutput(err, true);
+            } finally {
+                runBtn.disabled = false;
+                runBtn.innerHTML = '<span>▶</span> Run Code';
+                statusIndicator.textContent = '● Ready';
+                statusIndicator.style.color = '#43e97b';
+            }
+        }
+    </script>
+</body>
+
+</html>

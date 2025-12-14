@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Python Fundamentals - SynapseSphere</title>
+    <meta name="description"
+        content="Master Python programming from scratch with our comprehensive Python Fundamentals course. Learn variables, data types, control structures, functions, and more.">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Fira+Code:wght@400;500;600&display=swap"
+        rel="stylesheet">
+    <style>
+        .course-hero {
+            padding: 10rem 2rem 4rem;
+            background: linear-gradient(135deg, var(--bg-darker) 0%, var(--bg-dark) 100%);
+            text-align: center;
+        }
+
+        .course-hero-content {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .course-icon-large {
+            font-size: 6rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .course-details-section {
+            padding: 4rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .course-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 3rem;
+            margin-top: 3rem;
+        }
+
+        .curriculum-section {
+            background: var(--bg-card);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: var(--radius-lg);
+            padding: 2rem;
+            backdrop-filter: blur(10px);
+        }
+
+        .module {
+            margin-bottom: 2rem;
+            padding-bottom: 2rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .module:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+
+        .module-title {
+            font-size: 1.25rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            color: var(--text-primary);
+        }
+
+        .module-lessons {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .module-lessons li {
+            padding: 0.75rem 0;
+            color: var(--text-secondary);
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .module-lessons li::before {
+            content: "✓";
+            color: var(--success-color);
+            font-weight: bold;
+        }
+
+        .course-sidebar {
+            position: sticky;
+            top: 100px;
+            height: fit-content;
+        }
+
+        .enroll-card {
+            background: var(--bg-card);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: var(--radius-lg);
+            padding: 2rem;
+            backdrop-filter: blur(10px);
+            margin-bottom: 2rem;
+        }
+
+        .price-tag {
+            font-size: 3rem;
+            font-weight: 800;
+            background: var(--accent-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 1.5rem;
+        }
+
+        .enroll-button {
+            width: 100%;
+            padding: 1.25rem;
+            background: var(--primary-gradient);
+            border: none;
+            border-radius: var(--radius-lg);
+            color: white;
+            font-size: 1.125rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all var(--transition-normal);
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+            margin-bottom: 1.5rem;
+        }
+
+        .enroll-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(102, 126, 234, 0.6);
+        }
+
+        .course-includes {
+            list-style: none;
+            padding: 0;
+        }
+
+        .course-includes li {
+            padding: 0.75rem 0;
+            color: var(--text-secondary);
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .course-includes li::before {
+            content: "🎯";
+        }
+
+        @media (max-width: 968px) {
+            .course-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .course-sidebar {
+                position: static;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="logo">
+                <span class="logo-icon">⚡</span>
+                <span class="logo-text">SynapseSphere</span>
+            </a>
+            <ul class="nav-menu" id="nav-menu">
+                <li><a href="index.html" class="nav-link">Home</a></li>
+                <li><a href="courses.html" class="nav-link active">Courses</a></li>
+                <li><a href="compiler.html" class="nav-link">Compiler</a></li>
+                <li><a href="index.html#about" class="nav-link">About</a></li>
+                <li><a href="index.html#contact" class="nav-link">Contact</a></li>
+            </ul>
+
+            <!-- Auth Buttons (shown when not logged in) -->
+            <div id="auth-buttons" style="display: flex; gap: 1rem; align-items: center;">
+                <a href="signin.html"
+                    style="color: var(--text-secondary); text-decoration: none; font-weight: 500; transition: color 0.3s;">Sign
+                    In</a>
+                <a href="signup.html" class="cta-button" style="text-decoration: none;">Get Started</a>
+            </div>
+
+            <!-- User Profile (shown when logged in) -->
+            <div id="user-profile" style="display: none; align-items: center; gap: 1rem;">
+                <span id="user-name" style="color: var(--text-secondary); font-weight: 500;"></span>
+                <button class="cta-button" id="signout-btn">Sign Out</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Course Hero -->
+    <section class="course-hero">
+        <div class="course-hero-content">
+            <div class="course-icon-large">🐍</div>
+            <span class="course-category" style="display: inline-block; margin-bottom: 1rem;">Python</span>
+            <h1 class="page-title">Python Fundamentals</h1>
+            <p class="page-subtitle">Master the basics of Python programming from scratch. Learn variables, data types,
+                control structures, and functions to build a solid foundation in programming.</p>
+            <div class="hero-stats" style="margin-top: 2rem;">
+                <div class="stat-item">
+                    <h3 class="stat-number">8</h3>
+                    <p class="stat-label">Weeks</p>
+                </div>
+                <div class="stat-item">
+                    <h3 class="stat-number">2.5K+</h3>
+                    <p class="stat-label">Students</p>
+                </div>
+                <div class="stat-item">
+                    <h3 class="stat-number">Beginner</h3>
+                    <p class="stat-label">Level</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Course Details -->
+    <section class="course-details-section">
+        <div class="course-grid">
+            <!-- Main Content -->
+            <div>
+                <div class="curriculum-section">
+                    <h2 class="section-title" style="text-align: left; margin-bottom: 2rem;">Course Curriculum</h2>
+
+                    <div class="module">
+                        <h3 class="module-title">Module 1: Introduction to Python</h3>
+                        <ul class="module-lessons">
+                            <li>What is Python and why learn it?</li>
+                            <li>Installing Python and setting up your environment</li>
+                            <li>Your first Python program</li>
+                            <li>Understanding the Python interpreter</li>
+                        </ul>
+                    </div>
+
+                    <div class="module">
+                        <h3 class="module-title">Module 2: Variables and Data Types</h3>
+                        <ul class="module-lessons">
+                            <li>Variables and naming conventions</li>
+                            <li>Numbers: integers and floats</li>
+                            <li>Strings and string operations</li>
+                            <li>Booleans and None</li>
+                            <li>Type conversion and casting</li>
+                        </ul>
+                    </div>
+
+                    <div class="module">
+                        <h3 class="module-title">Module 3: Control Structures</h3>
+                        <ul class="module-lessons">
+                            <li>If, elif, and else statements</li>
+                            <li>Comparison and logical operators</li>
+                            <li>While loops</li>
+                            <li>For loops and the range function</li>
+                            <li>Break, continue, and pass statements</li>
+                        </ul>
+                    </div>
+
+                    <div class="module">
+                        <h3 class="module-title">Module 4: Data Structures</h3>
+                        <ul class="module-lessons">
+                            <li>Lists and list methods</li>
+                            <li>Tuples and their use cases</li>
+                            <li>Dictionaries and key-value pairs</li>
+                            <li>Sets and set operations</li>
+                            <li>List comprehensions</li>
+                        </ul>
+                    </div>
+
+                    <div class="module">
+                        <h3 class="module-title">Module 5: Functions</h3>
+                        <ul class="module-lessons">
+                            <li>Defining and calling functions</li>
+                            <li>Parameters and arguments</li>
+                            <li>Return values</li>
+                            <li>Default and keyword arguments</li>
+                            <li>Lambda functions</li>
+                            <li>Scope and global variables</li>
+                        </ul>
+                    </div>
+
+                    <div class="module">
+                        <h3 class="module-title">Module 6: File Handling</h3>
+                        <ul class="module-lessons">
+                            <li>Reading from files</li>
+                            <li>Writing to files</li>
+                            <li>Working with CSV files</li>
+                            <li>Exception handling</li>
+                        </ul>
+                    </div>
+
+                    <div class="module">
+                        <h3 class="module-title">Module 7: Modules and Packages</h3>
+                        <ul class="module-lessons">
+                            <li>Importing modules</li>
+                            <li>Creating your own modules</li>
+                            <li>Working with popular libraries</li>
+                            <li>Virtual environments</li>
+                        </ul>
+                    </div>
+
+                    <div class="module">
+                        <h3 class="module-title">Module 8: Final Project</h3>
+                        <ul class="module-lessons">
+                            <li>Building a complete Python application</li>
+                            <li>Best practices and code organization</li>
+                            <li>Debugging techniques</li>
+                            <li>Next steps in your Python journey</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sidebar -->
+            <div class="course-sidebar">
+                <div class="enroll-card">
+                    <div class="price-tag">FREE</div>
+                    <button class="enroll-button" id="enroll-btn">Enroll Now</button>
+
+                    <h4 style="margin-bottom: 1rem; font-size: 1.125rem;">This course includes:</h4>
+                    <ul class="course-includes">
+                        <li>8 weeks of content</li>
+                        <li>40+ video lessons</li>
+                        <li>Hands-on exercises</li>
+                        <li>Downloadable resources</li>
+                        <li>Certificate of completion</li>
+                        <li>Lifetime access</li>
+                        <li>Community support</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <div class="logo">
+                    <span class="logo-icon">⚡</span>
+                    <span class="logo-text">SynapseSphere</span>
+                </div>
+                <p class="footer-description">Empowering learners worldwide with cutting-edge tech education.</p>
+            </div>
+            <div class="footer-section">
+                <h4 class="footer-title">Quick Links</h4>
+                <ul class="footer-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="courses.html">Courses</a></li>
+                    <li><a href="index.html#about">About</a></li>
+                    <li><a href="index.html#contact">Contact</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4 class="footer-title">Categories</h4>
+                <ul class="footer-links">
+                    <li><a href="courses.html">Python Programming</a></li>
+                    <li><a href="courses.html">Web Development</a></li>
+                    <li><a href="courses.html">Data Science</a></li>
+                    <li><a href="courses.html">AI & Machine Learning</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4 class="footer-title">Connect</h4>
+                <div class="social-links">
+                    <a href="#" class="social-link">Twitter</a>
+                    <a href="#" class="social-link">LinkedIn</a>
+                    <a href="#" class="social-link">GitHub</a>
+                    <a href="#" class="social-link">Discord</a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 SynapseSphere. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Firebase SDK -->
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
+
+    <!-- Firebase Config -->
+    <script src="firebase-config.js"></script>
+
+    <!-- Enrollment and Auth Script -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const enrollBtn = document.getElementById('enroll-btn');
+
+            if (enrollBtn) {
+                enrollBtn.addEventListener('click', async function () {
+                    // Check if user is logged in
+                    if (typeof auth === 'undefined' || !auth.currentUser) {
+                        alert('Please sign in to enroll in this course!');
+                        window.location.href = 'signin.html';
+                        return;
+                    }
+
+                    // Enroll user in the course
+                    const result = await enrollInCourse(1, 'Python Fundamentals');
+
+                    if (result.success) {
+                        alert('🎉 Congratulations! You are now enrolled in Python Fundamentals!\n\nRedirecting to course content...');
+                        window.location.href = 'course-learn.html?courseId=1';
+                    } else {
+                        alert('Enrollment failed: ' + result.error);
+                    }
+                });
+            }
+
+            // Auth State Listener
+            if (typeof auth !== 'undefined') {
+                auth.onAuthStateChanged(async (user) => {
+                    const authButtons = document.getElementById('auth-buttons');
+                    const userProfile = document.getElementById('user-profile');
+                    const userName = document.getElementById('user-name');
+
+                    if (user) {
+                        // User is signed in
+                        if (authButtons) authButtons.style.display = 'none';
+                        if (userProfile) userProfile.style.display = 'flex';
+
+                        // Get user data
+                        const userData = await getUserData(user.uid);
+                        if (userData.success && userName) {
+                            userName.textContent = userData.data.name || user.email.split('@')[0];
+                        } else if (userName) {
+                            userName.textContent = user.email.split('@')[0];
+                        }
+                    } else {
+                        // User is signed out
+                        if (authButtons) authButtons.style.display = 'flex';
+                        if (userProfile) userProfile.style.display = 'none';
+                    }
+                });
+            }
+
+            // Sign Out Handler
+            const signoutBtn = document.getElementById('signout-btn');
+            if (signoutBtn) {
+                signoutBtn.addEventListener('click', async function () {
+                    const result = await signOut();
+                    if (result.success) {
+                        window.location.reload();
+                    }
+                });
+            }
+        });
+    </script>
+</body>
+
+</html>

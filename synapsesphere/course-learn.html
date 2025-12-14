@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Python Fundamentals - Course Content | SynapseSphere</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <style>
+        .learn-container {
+            display: grid;
+            grid-template-columns: 1fr 350px;
+            min-height: 100vh;
+            padding-top: 80px;
+        }
+
+        .video-section {
+            background: var(--bg-darker);
+            padding: 2rem;
+        }
+
+        .video-player {
+            background: #000;
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            margin-bottom: 2rem;
+            aspect-ratio: 16/9;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .video-placeholder {
+            color: var(--text-secondary);
+            text-align: center;
+            padding: 3rem;
+        }
+
+        .lesson-info {
+            background: var(--bg-card);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: var(--radius-lg);
+            padding: 2rem;
+            backdrop-filter: blur(10px);
+        }
+
+        .lesson-title {
+            font-size: 1.75rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+        .lesson-description {
+            color: var(--text-secondary);
+            line-height: 1.6;
+            margin-bottom: 2rem;
+        }
+
+        .lesson-nav {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .lesson-nav button {
+            flex: 1;
+            padding: 1rem;
+            border-radius: var(--radius-md);
+            border: none;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all var(--transition-normal);
+        }
+
+        .btn-prev {
+            background: rgba(255, 255, 255, 0.05);
+            color: var(--text-primary);
+        }
+
+        .btn-next {
+            background: var(--primary-gradient);
+            color: white;
+        }
+
+        .btn-prev:hover {
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .btn-next:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .sidebar {
+            background: var(--bg-dark);
+            border-left: 1px solid rgba(255, 255, 255, 0.1);
+            overflow-y: auto;
+            height: calc(100vh - 80px);
+        }
+
+        .sidebar-header {
+            padding: 2rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .course-progress {
+            margin-top: 1rem;
+        }
+
+        .progress-bar {
+            height: 8px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 4px;
+            overflow: hidden;
+            margin-top: 0.5rem;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: var(--primary-gradient);
+            transition: width 0.3s ease;
+        }
+
+        .modules-list {
+            padding: 1rem;
+        }
+
+        .module-item {
+            margin-bottom: 1rem;
+        }
+
+        .module-header {
+            padding: 1rem;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: var(--radius-md);
+            cursor: pointer;
+            font-weight: 600;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .module-header:hover {
+            background: rgba(255, 255, 255, 0.08);
+        }
+
+        .lessons-list {
+            padding-left: 1rem;
+            margin-top: 0.5rem;
+        }
+
+        .lesson-item {
+            padding: 0.75rem 1rem;
+            margin: 0.25rem 0;
+            border-radius: var(--radius-sm);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            color: var(--text-secondary);
+            transition: all var(--transition-fast);
+        }
+
+        .lesson-item:hover {
+            background: rgba(255, 255, 255, 0.05);
+            color: var(--text-primary);
+        }
+
+        .lesson-item.active {
+            background: var(--primary-gradient);
+            color: white;
+        }
+
+        .lesson-item.completed::before {
+            content: "✓";
+            color: #43e97b;
+            font-weight: bold;
+        }
+
+        @media (max-width: 968px) {
+            .learn-container {
+                grid-template-columns: 1fr;
+            }
+
+            .sidebar {
+                height: auto;
+                border-left: none;
+                border-top: 1px solid rgba(255, 255, 255, 0.1);
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Navigation -->
+    <nav class="navbar scrolled" id="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="logo">
+                <span class="logo-icon">⚡</span>
+                <span class="logo-text">SynapseSphere</span>
+            </a>
+
+            <div style="display: flex; align-items: center; gap: 1rem;">
+                <span id="user-name" style="color: var(--text-secondary); font-weight: 500;"></span>
+                <button class="cta-button" onclick="window.location.href='index.html'">Exit Course</button>
+            </div>
+        </div>
+    </nav>
+
+    <div class="learn-container">
+        <!-- Video Section -->
+        <div class="video-section">
+            <div class="video-player" id="video-player">
+                <div class="video-placeholder">
+                    <h3>📹 Video Player</h3>
+                    <p>Replace this with your actual video embed code</p>
+                    <p style="margin-top: 1rem; font-size: 0.875rem;">
+                        Example: YouTube, Vimeo, or custom video player
+                    </p>
+                </div>
+            </div>
+
+            <div class="lesson-info">
+                <h1 class="lesson-title" id="lesson-title">Welcome to Python Fundamentals</h1>
+                <p class="lesson-description" id="lesson-description">
+                    In this lesson, you'll learn what Python is, why it's one of the most popular programming languages,
+                    and what makes it perfect for beginners and professionals alike.
+                </p>
+
+                <div class="lesson-nav">
+                    <button class="btn-prev" id="prev-btn" onclick="previousLesson()">← Previous</button>
+                    <button class="btn-next" id="next-btn" onclick="nextLesson()">Next →</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Sidebar -->
+        <div class="sidebar">
+            <div class="sidebar-header">
+                <h2 style="font-size: 1.25rem; margin-bottom: 0.5rem;">Python Fundamentals</h2>
+                <div class="course-progress">
+                    <div
+                        style="display: flex; justify-content: space-between; font-size: 0.875rem; color: var(--text-secondary);">
+                        <span>Progress</span>
+                        <span id="progress-text">0%</span>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="progress-fill" style="width: 0%"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="modules-list" id="modules-list">
+                <!-- Modules will be dynamically loaded here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Firebase SDK -->
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
+    <script src="firebase-config.js"></script>
+
+    <script>
+        // Course curriculum data
+        const courseData = {
+            modules: [
+                {
+                    id: 1,
+                    title: "Module 1: Introduction to Python",
+                    lessons: [
+                        { id: 1, title: "What is Python?", videoUrl: "https://www.youtube.com/embed/Y8Tko2YC5hA", description: "Learn what Python is and why it's popular" },
+                        { id: 2, title: "Installing Python", videoUrl: "https://www.youtube.com/embed/YYXdXT2l-Gg", description: "Set up Python on your computer" },
+                        { id: 3, title: "Your First Program", videoUrl: "https://www.youtube.com/embed/KOdfpbnWLVo", description: "Write your first Python program" },
+                        { id: 4, title: "Python Interpreter", videoUrl: "https://www.youtube.com/embed/jFCNu1-Xdsw", description: "Understanding how Python executes code" }
+                    ]
+                },
+                {
+                    id: 2,
+                    title: "Module 2: Variables and Data Types",
+                    lessons: [
+                        { id: 5, title: "Variables", videoUrl: "https://www.youtube.com/embed/cQT33yu9pY8", description: "Learn about variables and naming" },
+                        { id: 6, title: "Numbers", videoUrl: "https://www.youtube.com/embed/khKv-8q7YmY", description: "Working with integers and floats" },
+                        { id: 7, title: "Strings", videoUrl: "https://www.youtube.com/embed/k9TUPpGqYTo", description: "String operations and methods" },
+                        { id: 8, title: "Booleans", videoUrl: "https://www.youtube.com/embed/9OK32jb_TdI", description: "True, False, and None" },
+                        { id: 9, title: "Type Conversion", videoUrl: "https://www.youtube.com/embed/eu8kCBktNWo", description: "Converting between data types" }
+                    ]
+                },
+                {
+                    id: 3,
+                    title: "Module 3: Control Structures",
+                    lessons: [
+                        { id: 10, title: "If Statements", videoUrl: "https://www.youtube.com/embed/f4KOjWS_KZs", description: "Conditional logic in Python" },
+                        { id: 11, title: "Operators", videoUrl: "https://www.youtube.com/embed/v5MR5JnKcZI", description: "Comparison and logical operators" },
+                        { id: 12, title: "While Loops", videoUrl: "https://www.youtube.com/embed/6TEGxJaGm5s", description: "Repeating code with while" },
+                        { id: 13, title: "For Loops", videoUrl: "https://www.youtube.com/embed/94UHCEmprCY", description: "Iterating with for loops" },
+                        { id: 14, title: "Loop Control", videoUrl: "https://www.youtube.com/embed/yCZBnjF4_tU", description: "Break, continue, and pass" }
+                    ]
+                }
+            ]
+        };
+
+        let currentLessonIndex = 0;
+        let completedLessons = new Set();
+
+        // Initialize the page
+        document.addEventListener('DOMContentLoaded', function () {
+            // Wait for Firebase to initialize
+            const checkAuth = setInterval(() => {
+                if (typeof auth !== 'undefined') {
+                    clearInterval(checkAuth);
+
+                    auth.onAuthStateChanged(user => {
+                        if (user) {
+                            // User is signed in
+                            // Get user data to display name
+                            getUserData(user.uid).then(result => {
+                                if (result.success) {
+                                    const userProfile = document.getElementById('user-profile');
+                                    const userName = document.getElementById('user-name');
+                                    if (userProfile && userName) {
+                                        userProfile.style.display = 'flex';
+                                        userName.textContent = result.data.name || user.email.split('@')[0];
+                                    }
+                                }
+                            });
+
+                            renderModules();
+                            loadLesson(0);
+                        } else {
+                            // User is not signed in
+                            alert('Please sign in to access course content!');
+                            window.location.href = 'signin.html';
+                        }
+                    });
+                }
+            }, 100);
+        });
+
+        // Render modules and lessons in sidebar
+        function renderModules() {
+            const modulesList = document.getElementById('modules-list');
+            let lessonIndex = 0;
+
+            courseData.modules.forEach(module => {
+                const moduleDiv = document.createElement('div');
+                moduleDiv.className = 'module-item';
+
+                const moduleHeader = document.createElement('div');
+                moduleHeader.className = 'module-header';
+                moduleHeader.innerHTML = `
+                    <span>${module.title}</span>
+                    <span>${module.lessons.length} lessons</span>
+                `;
+
+                const lessonsList = document.createElement('div');
+                lessonsList.className = 'lessons-list';
+
+                module.lessons.forEach(lesson => {
+                    const lessonDiv = document.createElement('div');
+                    lessonDiv.className = 'lesson-item';
+                    lessonDiv.dataset.index = lessonIndex;
+                    lessonDiv.textContent = lesson.title;
+                    lessonDiv.onclick = () => loadLesson(lessonIndex);
+                    lessonsList.appendChild(lessonDiv);
+                    lessonIndex++;
+                });
+
+                moduleDiv.appendChild(moduleHeader);
+                moduleDiv.appendChild(lessonsList);
+                modulesList.appendChild(moduleDiv);
+            });
+        }
+
+        // Load a specific lesson
+        function loadLesson(index) {
+            currentLessonIndex = index;
+
+            // Find the lesson
+            let lessonCount = 0;
+            let currentLesson = null;
+
+            for (const module of courseData.modules) {
+                for (const lesson of module.lessons) {
+                    if (lessonCount === index) {
+                        currentLesson = lesson;
+                        break;
+                    }
+                    lessonCount++;
+                }
+                if (currentLesson) break;
+            }
+
+            if (!currentLesson) return;
+
+            // Update video player
+            const videoPlayer = document.getElementById('video-player');
+            videoPlayer.innerHTML = `
+                <iframe 
+                    width="100%" 
+                    height="100%" 
+                    src="${currentLesson.videoUrl}" 
+                    frameborder="0" 
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                    allowfullscreen>
+                </iframe>
+            `;
+
+            // Update lesson info
+            document.getElementById('lesson-title').textContent = currentLesson.title;
+            document.getElementById('lesson-description').textContent = currentLesson.description;
+
+            // Update active lesson in sidebar
+            document.querySelectorAll('.lesson-item').forEach((item, i) => {
+                item.classList.toggle('active', i === index);
+            });
+
+            // Mark as completed
+            completedLessons.add(index);
+            updateProgress();
+
+            // Update navigation buttons
+            document.getElementById('prev-btn').disabled = index === 0;
+            const totalLessons = courseData.modules.reduce((sum, m) => sum + m.lessons.length, 0);
+            document.getElementById('next-btn').disabled = index === totalLessons - 1;
+        }
+
+        // Navigation functions
+        function nextLesson() {
+            const totalLessons = courseData.modules.reduce((sum, m) => sum + m.lessons.length, 0);
+            if (currentLessonIndex < totalLessons - 1) {
+                loadLesson(currentLessonIndex + 1);
+            }
+        }
+
+        function previousLesson() {
+            if (currentLessonIndex > 0) {
+                loadLesson(currentLessonIndex - 1);
+            }
+        }
+
+        // Update progress
+        function updateProgress() {
+            const totalLessons = courseData.modules.reduce((sum, m) => sum + m.lessons.length, 0);
+            const progress = Math.round((completedLessons.size / totalLessons) * 100);
+
+            document.getElementById('progress-fill').style.width = progress + '%';
+            document.getElementById('progress-text').textContent = progress + '%';
+
+            // Mark completed lessons
+            document.querySelectorAll('.lesson-item').forEach((item, i) => {
+                if (completedLessons.has(i)) {
+                    item.classList.add('completed');
+                }
+            });
+        }
+    </script>
+</body>
+
+</html>

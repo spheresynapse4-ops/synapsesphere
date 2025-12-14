@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SynapseSphere - Master Python & Tech Skills</title>
+    <meta name="description"
+        content="Learn Python programming and cutting-edge tech skills with SynapseSphere's interactive courses. From beginner to advanced, master the skills that matter.">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="about-styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Fira+Code:wght@400;500;600&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="logo">
+                <span class="logo-icon">⚡</span>
+                <span class="logo-text">SynapseSphere</span>
+            </a>
+            <ul class="nav-menu" id="nav-menu">
+                <li><a href="#home" class="nav-link active">Home</a></li>
+                <li><a href="#courses" class="nav-link">Courses</a></li>
+                <li><a href="#about" class="nav-link">About</a></li>
+                <li><a href="#contact" class="nav-link">Contact</a></li>
+            </ul>
+
+            <!-- Auth Buttons (shown when not logged in) -->
+            <div id="auth-buttons" style="display: flex; gap: 1rem; align-items: center;">
+                <a href="signin.html"
+                    style="color: var(--text-secondary); text-decoration: none; font-weight: 500; transition: color 0.3s;">Sign
+                    In</a>
+                <a href="signup.html" class="cta-button" style="text-decoration: none;">Get Started</a>
+            </div>
+
+            <!-- User Profile (shown when logged in) -->
+            <div id="user-profile" style="display: none; align-items: center; gap: 1rem;">
+                <span id="user-name" style="color: var(--text-secondary); font-weight: 500;"></span>
+                <button class="cta-button" id="signout-btn">Sign Out</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-background">
+            <div class="gradient-orb orb-1"></div>
+            <div class="gradient-orb orb-2"></div>
+            <div class="gradient-orb orb-3"></div>
+        </div>
+        <div class="hero-content">
+            <div class="hero-badge">
+                <span class="badge-dot"></span>
+                <span>New courses added monthly</span>
+            </div>
+            <h1 class="hero-title">
+                Master <span class="gradient-text">Python</span> & Tech Skills
+            </h1>
+            <p class="hero-subtitle">
+                Transform your career with hands-on courses in Python, Web Development,
+                Data Science, and more. Learn from industry experts and build real projects.
+            </p>
+            <div class="hero-cta">
+                <button class="primary-button">Explore Courses</button>
+                <button class="secondary-button">
+                    <span class="play-icon">▶</span>
+                    Watch Demo
+                </button>
+            </div>
+            <div class="hero-stats">
+                <div class="stat-item">
+                    <h3 class="stat-number">50+</h3>
+                    <p class="stat-label">Courses</p>
+                </div>
+                <div class="stat-item">
+                    <h3 class="stat-number">10K+</h3>
+                    <p class="stat-label">Students</p>
+                </div>
+                <div class="stat-item">
+                    <h3 class="stat-number">95%</h3>
+                    <p class="stat-label">Success Rate</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Courses Section -->
+    <section class="courses-section" id="courses">
+        <div class="section-header">
+            <h2 class="section-title">Featured Courses</h2>
+            <p class="section-subtitle">Start your learning journey with our most popular courses</p>
+        </div>
+
+        <div class="courses-grid" id="courses-grid">
+            <!-- Course cards will be dynamically inserted here -->
+        </div>
+
+        <div class="view-all-container">
+            <a href="courses.html" class="view-all-button">View All Courses →</a>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about-section" id="about">
+        <div class="about-container">
+            <div class="about-content">
+                <h2 class="section-title">Why Choose SynapseSphere?</h2>
+                <p class="about-text">
+                    We're not just another online learning platform. SynapseSphere combines
+                    cutting-edge curriculum with interactive learning experiences to help you
+                    master the skills that matter in today's tech landscape.
+                </p>
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <div class="feature-icon">🎯</div>
+                        <h3 class="feature-title">Project-Based Learning</h3>
+                        <p class="feature-description">Build real-world projects that you can showcase in your portfolio
+                        </p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">👨‍💻</div>
+                        <h3 class="feature-title">Expert Instructors</h3>
+                        <p class="feature-description">Learn from industry professionals with years of experience</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">⚡</div>
+                        <h3 class="feature-title">Lifetime Access</h3>
+                        <p class="feature-description">Access course materials anytime, anywhere, forever</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">🏆</div>
+                        <h3 class="feature-title">Certificates</h3>
+                        <p class="feature-description">Earn recognized certificates upon course completion</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact-section" id="contact">
+        <div class="contact-container">
+            <h2 class="section-title">Get in Touch</h2>
+            <p class="section-subtitle">Have questions? We'd love to hear from you.</p>
+            <form class="contact-form" id="contact-form">
+                <div class="form-row">
+                    <div class="form-group">
+                        <input type="text" id="name" class="form-input" placeholder="Your Name" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="email" id="email" class="form-input" placeholder="Your Email" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <input type="text" id="subject" class="form-input" placeholder="Subject" required>
+                </div>
+                <div class="form-group">
+                    <textarea id="message" class="form-input" rows="5" placeholder="Your Message" required></textarea>
+                </div>
+                <button type="submit" class="primary-button">Send Message</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <div class="logo">
+                    <span class="logo-icon">⚡</span>
+                    <span class="logo-text">SynapseSphere</span>
+                </div>
+                <p class="footer-description">Empowering learners worldwide with cutting-edge tech education.</p>
+            </div>
+            <div class="footer-section">
+                <h4 class="footer-title">Quick Links</h4>
+                <ul class="footer-links">
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#courses">Courses</a></li>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4 class="footer-title">Categories</h4>
+                <ul class="footer-links">
+                    <li><a href="#courses">Python Programming</a></li>
+                    <li><a href="#courses">Web Development</a></li>
+                    <li><a href="#courses">Data Science</a></li>
+                    <li><a href="#courses">AI & Machine Learning</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4 class="footer-title">Connect</h4>
+                <div class="social-links">
+                    <a href="#" class="social-link">Twitter</a>
+                    <a href="#" class="social-link">LinkedIn</a>
+                    <a href="#" class="social-link">GitHub</a>
+                    <a href="#" class="social-link">Discord</a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 SynapseSphere. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Firebase SDK -->
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
+
+    <!-- Firebase Config -->
+    <script src="firebase-config.js"></script>
+
+    <!-- Main Script -->
+    <script src="script.js"></script>
+
+    <!-- Sign Out Handler -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const signoutBtn = document.getElementById('signout-btn');
+            if (signoutBtn) {
+                signoutBtn.addEventListener('click', async function () {
+                    const result = await signOut();
+                    if (result.success) {
+                        window.location.reload();
+                    }
+                });
+            }
+        });
+    </script>
+</body>
+
+</html>
